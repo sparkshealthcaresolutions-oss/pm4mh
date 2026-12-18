@@ -292,3 +292,18 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
  .picker small{border:0;padding:0;font-weight:400}
 }
 header .bar > a:first-child{position:relative;top:4px}
+
+@font-face{font-family:"Dancing Script";src:url(dancingscript.ttf);font-display:swap}
+[data-variant=dna] .hero h1{font-size:min(5.681vw,5.521875rem)}
+[data-variant=dna] .hero-emphasis{
+ display:inline-block;
+ position:relative;top:-.06em;
+ font:400 .98em/1.06 "Dancing Script",cursive;
+ letter-spacing:normal;
+ color:#418680;
+}
+@media(max-width:850px){
+ [data-variant=dna] .hero h1{font-size:min(9.8325vw,4.75rem)}
+}
+[data-variant=dna] .hero p{padding-left:0}
+[data-variant=dna] .hero p::before{content:none}

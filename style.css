@@ -86,7 +86,7 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 .picker button:hover{border-color:var(--teal)}
 .picker [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
 .picker i{width:25px;height:25px;border-radius:50%;background:var(--teal) url(05-genetic-blueprint.png) center/cover;box-shadow:0 0 0 1px var(--mint)}
-.picker [data-option=dark] i{background-size:auto 65%;background-color:#032f35;background-repeat:no-repeat}
+.picker [data-option=dark-light-nav] i{background-size:auto 65%;background-color:#032f35;background-repeat:no-repeat}
 .picker [data-option=tree] i{background-image:url(08-rooted-in-science.png)}
 .stage{position:relative;isolation:isolate;overflow:hidden}
 [data-layout=tree] img{background:linear-gradient(135deg,#2f5e5a,#4c8f8a)}
@@ -212,7 +212,6 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
  linear-gradient(var(--aqua),var(--aqua)) center/4px 100% no-repeat;
 }
 
-.picker [data-option=tree-dark][aria-pressed=false] i{background-image:url(09-luminous-growth.png)}
 [data-variant=tree-dark] .stage .hero-art img{transform:translateX(-50%)}
 [data-variant=tree-dark] #mission{background:#dfeeee}
 [data-variant=tree-dark] #mission+section{background:white}
@@ -276,23 +275,20 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 .spotlight ~ article li{text-wrap:pretty}
 @media(max-width:600px){.spotlight .lead{font-size:1.18rem;line-height:1.48}}
 
-/* Paired light-navigation alternatives in the layout switcher. */
+/* Dark heroes pair with the mint navigation. */
 [data-nav=light] .picker{background:white}
 [data-nav=light] header,[data-nav=light] nav{background:#eff6f6}
-.picker [data-option^="tree-dark"][aria-pressed=false] i{background-image:url(09-luminous-growth.png)}
-.picker small{font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;color:inherit;margin:0;border-left:1px solid var(--mint);padding-left:8px}
-.picker small::before{display:none}
+.picker [data-option=tree-dark-light-nav][aria-pressed=false] i{background:#07373c url(oak-sage.png) center/cover}
 @media(max-width:1160px){
- .picker div{display:grid;width:min(96%,710px);margin:auto;grid-template-columns:1fr 1fr 1.45fr}
+ .picker div{display:grid;width:min(96%,610px);margin:auto;grid-template-columns:repeat(4,1fr)}
  .picker span{display:none}
  .picker button{justify-content:center;padding:4px;gap:6px}
- html{scroll-padding-top:118px}
+ html{scroll-padding-top:76px}
 }
 @media(max-width:600px){
- .picker div{grid-template-columns:1fr 1fr 1.1fr;gap:4px}
- .picker button{flex-direction:column;gap:0;line-height:1.25}
+ .picker div{gap:4px}
+ .picker button{font-size:clamp(.71rem,3.2vw,.85rem);padding:3px}
  .picker i,.picker [aria-pressed=true] i{display:none}
- .picker small{border:0;padding:0;font-weight:400}
 }
 header .bar > a:first-child{position:relative;top:4px}
 
@@ -374,3 +370,38 @@ body[data-variant=tree-dark][data-nav=light] #mission{scroll-margin-top:44px}
  .picker .oak-picker button{padding:5px 9px;flex-direction:row;gap:5px;font-size:.79rem}
  .oak-picker strong{display:none}
 }
+
+/* Overlapping lenses continue the hero motif across the footer. */
+footer{
+ padding:0;color:white;
+ background:url(footer-lenses.svg) center top / auto 184px no-repeat,
+ radial-gradient(ellipse 45% 95% at 52% 23%,#216465,transparent),#07373c;
+}
+footer .bar{min-height:184px}
+.footer-base{background:#052d32;border-top:1px solid #bfe8e22b}
+.footer-row,.footer-links{display:flex;align-items:center;gap:clamp(16px,2vw,34px)}
+.footer-row{justify-content:space-between;padding-block:24px;font-size:.91rem;color:#c6e3df}
+.footer-links a{text-decoration:none;font-weight:500}
+.footer-links a:hover{text-decoration:underline;text-decoration-color:var(--aqua)}
+@media(max-width:960px){
+ .footer-row{flex-direction:column-reverse;align-items:flex-start;gap:16px}
+ .footer-links{flex-wrap:wrap;gap:8px 22px}
+}
+@media(max-width:650px){
+ footer{background-size:auto 145px,cover}
+ footer .bar{min-height:145px}
+ .footer-row{font-size:.84rem}
+ .footer-links{gap:8px 15px}
+}
+@media(max-width:475px){
+ .footer-links{display:grid;grid-template-columns:auto auto;column-gap:26px}
+ .footer-links a{padding-block:4px}
+}
+.privacy{padding-top:clamp(48px,6vw,96px)}
+.privacy h1{font-size:clamp(2.6rem,5vw,4.4rem);margin-bottom:14px}
+.privacy .policy-date{color:var(--teal);font-size:1rem;margin-bottom:34px}
+.privacy h2{font-size:clamp(1.55rem,3vw,2rem);margin:42px 0 18px;line-height:1.16;letter-spacing:-.025em}
+.privacy p{text-wrap:pretty}
+.footer-links [aria-current]{text-decoration:underline;text-decoration-color:var(--aqua)}
+@media(max-width:1120px){.footer-row{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
+@media(max-width:580px){.footer-links{display:grid;grid-template-columns:1fr auto;gap:8px 20px}}

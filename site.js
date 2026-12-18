@@ -16,16 +16,15 @@ document.querySelector('form')?.addEventListener('submit',async e=>{
  } catch { message.select();output.textContent='Select Copy from your device’s menu to copy the message.' }
 });
 
+document.querySelector('footer time').textContent=new Date().getFullYear();
 const stage=document.querySelector('.stage');
 document.body.insertAdjacentHTML('afterbegin',`<aside class="picker" aria-label="Site design preview">
 <div role="group" aria-label="Switch site layout">
 <span>Switch layout</span>
 <button data-option="dna"><i></i>DNA light</button>
-<button data-option="dark"><i></i>DNA dark</button>
-<button data-option="dark-light-nav"><i></i>DNA dark <small>Light nav</small></button>
+<button data-option="dark-light-nav"><i></i>DNA dark</button>
 <button data-option="tree"><i></i>Tree light</button>
-<button data-option="tree-dark"><i></i>Tree dark</button>
-<button data-option="tree-dark-light-nav"><i></i>Tree dark <small>Light nav</small></button>
+<button data-option="tree-dark-light-nav"><i></i>Tree dark</button>
 </div>
 </aside>`);
 const picker=document.querySelector('.picker');
@@ -53,6 +52,7 @@ if(stage){
 function chosenLayout(){
  let choice=new URL(location.href).searchParams.get('hero');
  try { choice ||= localStorage.getItem(key); } catch {}
+ if(choice==='dark'||choice==='tree-dark') choice+='-light-nav';
  return Array.from(options).some(b=>b.dataset.option===choice)?choice:'dna';
 }
 function updateChoice(layout){
@@ -60,7 +60,7 @@ function updateChoice(layout){
  options.forEach(b=>b.setAttribute('aria-pressed',b.dataset.option===layout));
  document.querySelectorAll('a[href]').forEach(a=>{
    const href=a.getAttribute('href');
-   if(!/^(index|about|philanthropy|contact)\.html([?#]|$)/.test(href))return;
+   if(!/^(index|about|philanthropy|contact|privacy)\.html([?#]|$)/.test(href))return;
    const url=new URL(href,location.href);
    url.searchParams.set('hero',layout);
    a.setAttribute('href',href.split(/[?#]/)[0]+url.search+url.hash);

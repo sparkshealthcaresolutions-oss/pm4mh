@@ -49,8 +49,9 @@ small{text-transform:uppercase;font-size:.875rem;letter-spacing:.12em}
 .wash .reading{padding-top:88px}
 .lead{font-size:1.45rem}
 .sub{font-size:2rem;margin-top:54px;line-height:1.25}
-li{margin-bottom:18px;padding-left:8px}
-li::marker{color:var(--teal)}
+.reading ul{list-style:none;padding:0}
+.reading li{position:relative;margin-bottom:18px;padding-left:36px}
+.reading li::before{content:"";position:absolute;left:0;top:calc(.5lh - 1.5px);width:21px;height:3px;background:var(--aqua)}
 form{padding:clamp(22px,4vw,64px)}
 select,textarea{background:white;padding:10px;width:100%;margin-bottom:24px;border:1px solid var(--teal);border-radius:0}
 label{margin-bottom:6px}

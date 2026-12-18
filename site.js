@@ -96,7 +96,7 @@ function renderLayout(layout){
  const splitOak=treeDark && lightNav;
  stage.dataset.oak=splitOak?oak:'original';
  picker.querySelectorAll('[data-oak]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oak===oak));
- photo.src=treeDark?oakImages[stage.dataset.oak]:layout==='tree'?'08-rooted-in-science.png':'05-genetic-blueprint.png';
+ photo.src=treeDark?oakImages[stage.dataset.oak]:dark?'dna-continuous.png':layout==='tree'?'08-rooted-in-science.png':'05-genetic-blueprint.png';
  // Two aligned, softly masked halves share the same image file.
  stage.querySelector('.oak-right')?.remove();
  if(splitOak && oak!=='original'){
@@ -105,7 +105,7 @@ function renderLayout(layout){
    right.alt='';
    photo.after(right);
  }
- photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':'DNA double helix with molecular bonds';
+ photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':dark?'A continuous DNA double helix with RNA and protein structures':'DNA double helix with molecular bonds';
  positionScene();
 }
 options.forEach(button=>button.onclick=()=>{

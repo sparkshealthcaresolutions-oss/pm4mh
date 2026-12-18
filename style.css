@@ -405,3 +405,34 @@ footer .bar{min-height:184px}
 .footer-links [aria-current]{text-decoration:underline;text-decoration-color:var(--aqua)}
 @media(max-width:1120px){.footer-row{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
 @media(max-width:580px){.footer-links{display:grid;grid-template-columns:1fr auto;gap:8px 20px}}
+
+/* DNA dark: keep the continuous strand visible beyond the lens. */
+[data-variant=dark] .stage{background:#01292f}
+[data-variant=dark] .stage .hero-art{width:94%}
+[data-variant=dark] .stage .hero-art img{
+ transform:translateX(-50%) rotate(-9deg);width:252%;height:108%;top:-2%;object-fit:fill;
+ mask-image:linear-gradient(90deg,transparent,#000 10%,#000 87%,transparent),
+  linear-gradient(transparent,#000 8%,#000 87%,transparent);
+ mask-composite:intersect;
+}
+[data-variant=dark] .stage .hero-art:before{
+ box-shadow:0 0 0 150vmax #001f246e;border-color:#c1f4ef87;
+}
+[data-variant=dark] .stage .hero-art:after{
+ inset:3% 2% 2% 3%;width:auto;height:auto;border-color:#b0eeeb63;
+}
+@media(min-width:851px){
+ [data-variant=dark] .stage .hero{padding-block:clamp(38px,3.1vw,55px)}
+ [data-variant=dark] .stage::before{
+  background:linear-gradient(119deg,#01292f 21%,#01292ff5 32%,#01292f99 40%,transparent 53%);
+ }
+ [data-variant=dark] .stage .hero-art{left:-5%}
+}
+@media(max-width:850px){
+ [data-variant=dark] .stage .hero{padding-bottom:32px;gap:58px}
+ [data-variant=dark] .stage .hero-art{width:min(90%,405px)}
+ [data-variant=dark] .stage .hero-art img{
+  width:205%;height:120%;top:-7%;transform:translateX(-50%);
+  mask-image:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+ }
+}

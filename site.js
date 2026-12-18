@@ -66,6 +66,10 @@ function updateChoice(layout){
    a.setAttribute('href',href.split(/[?#]/)[0]+url.search+url.hash);
  });
 }
+function sizeHero(){
+ const topBars=picker.getBoundingClientRect().height+document.querySelector('header').getBoundingClientRect().height;
+ stage.style.setProperty('--top-bars',topBars+'px');
+}
 function positionScene(){
  const art=stage.querySelector('.hero-art');
  const bounds=stage.getBoundingClientRect();
@@ -92,11 +96,12 @@ function renderLayout(layout){
  }
  if(!stage)return;
  stage.dataset.layout=document.body.dataset.preview;
+ sizeHero();
  const photo=stage.querySelector('img');
  const splitOak=treeDark && lightNav;
  stage.dataset.oak=splitOak?oak:'original';
  picker.querySelectorAll('[data-oak]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oak===oak));
- photo.src=treeDark?oakImages[stage.dataset.oak]:dark?'dna-continuous.png':layout==='tree'?'08-rooted-in-science.png':'05-genetic-blueprint.png';
+ photo.src=treeDark?oakImages[stage.dataset.oak]:layout==='tree'?'08-rooted-in-science.png':'dna-filament.png';
  // Two aligned, softly masked halves share the same image file.
  stage.querySelector('.oak-right')?.remove();
  if(splitOak && oak!=='original'){
@@ -105,7 +110,7 @@ function renderLayout(layout){
    right.alt='';
    photo.after(right);
  }
- photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':dark?'A continuous DNA double helix with RNA and protein structures':'DNA double helix with molecular bonds';
+ photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':'A continuous DNA double helix with RNA and protein structures';
  positionScene();
 }
 options.forEach(button=>button.onclick=()=>{
@@ -118,6 +123,9 @@ options.forEach(button=>button.onclick=()=>{
 });
 renderLayout(chosenLayout());
 if(stage){
+ const bars=new ResizeObserver(sizeHero);
+ bars.observe(picker);
+ bars.observe(document.querySelector('header'));
  const resize=new ResizeObserver(positionScene);
  resize.observe(stage);
  resize.observe(stage.querySelector('.hero-art'));

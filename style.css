@@ -25,7 +25,6 @@ header{border-bottom:1px solid #dfeeee}
 .hero-art{width:84%;aspect-ratio:1;justify-self:center;position:relative;isolation:isolate}
 .hero-art img,.hero-art:before,.hero-art:after{border-radius:50%;height:100%;width:100%}
 .hero-art img{object-fit:cover;object-position:center}
-.hero-art img[src="05-genetic-blueprint.png"]{object-position:54% center}
 .hero-art:before,.hero-art:after{content:"";position:absolute;z-index:-1}
 .hero-art:before{background:var(--mint);left:6%;top:3%}
 .hero-art:after{inset:-4% auto auto -5%;border:1px solid var(--aqua)}
@@ -85,7 +84,7 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 .picker button{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:500;background:white;border:1px solid var(--mint);min-height:44px;padding:5px 15px;color:var(--teal)}
 .picker button:hover{border-color:var(--teal)}
 .picker [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
-.picker i{width:25px;height:25px;border-radius:50%;background:var(--teal) url(05-genetic-blueprint.png) center/cover;box-shadow:0 0 0 1px var(--mint)}
+.picker i{width:25px;height:25px;border-radius:50%;background:var(--teal) url(dna-filament.png) center/cover;box-shadow:0 0 0 1px var(--mint)}
 .picker [data-option=dark-light-nav] i{background-size:auto 65%;background-color:#032f35;background-repeat:no-repeat}
 .picker [data-option=tree] i{background-image:url(08-rooted-in-science.png)}
 .stage{position:relative;isolation:isolate;overflow:hidden}
@@ -292,13 +291,9 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 }
 header .bar > a:first-child{position:relative;top:4px}
 
-@font-face{font-family:"Dancing Script";src:url(dancingscript.ttf);font-display:swap}
 [data-variant=dna] .hero h1{font-size:min(5.681vw,5.521875rem)}
 [data-variant=dna] .hero-emphasis{
- display:inline-block;
- position:relative;top:-.06em;
- font:400 .98em/1.06 "Dancing Script",cursive;
- letter-spacing:normal;
+ font-weight:300;
  color:#418680;
 }
 @media(max-width:850px){
@@ -435,4 +430,24 @@ footer .bar{min-height:184px}
   width:205%;height:120%;top:-7%;transform:translateX(-50%);
   mask-image:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
  }
+}
+
+/* Fill the first viewport below the actual preview controls and masthead. */
+.stage{--fold:calc(100dvh - var(--top-bars,0px))}
+.stage .hero{min-height:var(--fold);align-content:center}
+@media(min-width:851px){
+ body[data-variant] .stage .hero{padding-block:clamp(24px,4vh,60px)}
+ .stage .hero-art{max-width:max(300px,calc(var(--fold) - 72px))}
+ body[data-variant=tree-dark] .stage[data-oak=sage] .hero-art{
+  max-width:max(270px,calc((var(--fold) - 40px) / 1.38));
+ }
+ [data-variant=dark] .stage .hero-art img{
+  height:max(108%,calc(var(--fold) - 12%));top:52%;transform:translate(-50%,-50%) rotate(-9deg);
+ }
+}
+@media(max-width:850px){
+ body[data-variant] .stage .hero{padding-block:clamp(24px,4dvh,48px);gap:clamp(26px,5dvh,55px)}
+ body[data-variant=tree-dark] .stage .hero{padding-bottom:clamp(51px,12vw,90px);gap:clamp(44px,12vw,90px)}
+ body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-bottom:0;grid-template-rows:auto auto}
+ body[data-variant=dark] .stage .hero-art img{height:max(122%,calc((var(--scene-height) + var(--scene-top)) * 1.14));top:-13%}
 }

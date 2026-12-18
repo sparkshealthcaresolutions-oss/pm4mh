@@ -22,8 +22,10 @@ document.body.insertAdjacentHTML('afterbegin',`<aside class="picker" aria-label=
 <span>Switch layout</span>
 <button data-option="dna"><i></i>DNA light</button>
 <button data-option="dark"><i></i>DNA dark</button>
+<button data-option="dark-light-nav"><i></i>DNA dark <small>Light nav</small></button>
 <button data-option="tree"><i></i>Tree light</button>
 <button data-option="tree-dark"><i></i>Tree dark</button>
+<button data-option="tree-dark-light-nav"><i></i>Tree dark <small>Light nav</small></button>
 </div>
 </aside>`);
 const picker=document.querySelector('.picker');
@@ -32,7 +34,7 @@ const key='pm4mh-layout';
 function chosenLayout(){
  let choice=new URL(location.href).searchParams.get('hero');
  try { choice ||= localStorage.getItem(key); } catch {}
- return ['dark','tree','tree-dark'].includes(choice)?choice:'dna';
+ return Array.from(options).some(b=>b.dataset.option===choice)?choice:'dna';
 }
 function updateChoice(layout){
  try { localStorage.setItem(key,layout); } catch {}
@@ -53,10 +55,13 @@ function positionScene(){
 }
 function renderLayout(layout){
  updateChoice(layout);
+ const lightNav=layout.endsWith('-light-nav');
+ layout=layout.replace(/-light-nav$/, '');
+ document.body.dataset.nav=lightNav?'light':'dark';
  const treeDark=layout==='tree-dark';
  document.body.dataset.preview=treeDark?'dark':layout;
  document.body.dataset.variant=layout;
- document.querySelector('header img').src=layout!=='dna'?'pm4mh-logo-horizontal-reversed.svg':'pm4mh-logo-horizontal.svg';
+ document.querySelector('header img').src=!lightNav?'pm4mh-logo-horizontal-reversed.svg':'pm4mh-logo-horizontal.svg';
  const spotlight=document.querySelector('.spotlight');
  const dark=document.body.dataset.preview==='dark';
  if(spotlight) spotlight.dataset.layout=dark?'dark':'light';

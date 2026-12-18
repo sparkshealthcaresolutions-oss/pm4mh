@@ -111,11 +111,11 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 }
 @media(max-width:350px){.picker i{display:none}}
 /* Dark DNA: shared masthead and illuminated focal area */
-:is([data-preview=dark],[data-preview=tree]) header,:is([data-preview=dark],[data-preview=tree]) nav{background:#01292f}
-:is([data-preview=dark],[data-preview=tree]) header{border-color:#ffffff30}
-:is([data-preview=dark],[data-preview=tree]) nav a{color:white}
-:is([data-preview=dark],[data-preview=tree]) nav a:last-child,:is([data-preview=dark],[data-preview=tree]) .menu{background:transparent;border:1px solid var(--mint)}
-:is([data-preview=dark],[data-preview=tree]) nav a:last-child:hover{background:var(--teal)}
+[data-nav=dark] header,[data-nav=dark] nav{background:#01292f}
+[data-nav=dark] header{border-color:#ffffff30}
+[data-nav=dark] nav a{color:white}
+[data-nav=dark] nav a:last-child,[data-nav=dark] .menu{background:transparent;border:1px solid var(--mint)}
+[data-nav=dark] nav a:last-child:hover{background:var(--teal)}
 [data-preview=dark] .hero{padding-block:clamp(50px,5.4vw,94px) clamp(76px,7.6vw,128px)}
 [data-preview=dark] .stage .hero-art img{mask-image:linear-gradient(90deg,transparent,#000 28%,#000 85%,transparent),linear-gradient(transparent,#000 18%);mask-composite:intersect}
 [data-preview=dark] #mission{background:white}
@@ -232,8 +232,8 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
  html{scroll-padding-top:145px}
 }
 
-/* Tree Light navigation only */
-[data-variant="tree"] header{
+/* Glowing navigation for both light heroes */
+:is([data-variant="tree"],[data-variant="dna"]) header{
  background:
   radial-gradient(ellipse 23% 150% at 50% 50%,rgba(89,203,193,.085),transparent 100%),
   radial-gradient(circle clamp(150px,18vw,305px) at 5% -48px,rgba(89,203,193,.23),rgba(76,143,138,.09) 53%,transparent 100%),
@@ -241,9 +241,9 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
   #01292f;
  border-bottom-color:#38585c;
 }
-[data-variant="tree"] nav{background:transparent}
+:is([data-variant="tree"],[data-variant="dna"]) nav{background:transparent}
 @media(max-width:850px){
- [data-variant="tree"] nav{background:linear-gradient(110deg,#01292f,#0b393e)}
+ :is([data-variant="tree"],[data-variant="dna"]) nav{background:linear-gradient(110deg,#01292f,#0b393e)}
 }
 [data-variant="tree"] .reading li::before{
  width:8px;
@@ -273,3 +273,22 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 
 .spotlight ~ article li{text-wrap:pretty}
 @media(max-width:600px){.spotlight .lead{font-size:1.18rem;line-height:1.48}}
+
+/* Paired light-navigation alternatives in the layout switcher. */
+[data-nav=light] header{background:white}
+.picker [data-option^="tree-dark"][aria-pressed=false] i{background-image:url(09-luminous-growth.png)}
+.picker small{font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;color:inherit;margin:0;border-left:1px solid var(--mint);padding-left:8px}
+.picker small::before{display:none}
+@media(max-width:1160px){
+ .picker div{display:grid;width:min(96%,710px);margin:auto;grid-template-columns:1fr 1fr 1.45fr}
+ .picker span{display:none}
+ .picker button{justify-content:center;padding:4px;gap:6px}
+ html{scroll-padding-top:118px}
+}
+@media(max-width:600px){
+ .picker div{grid-template-columns:1fr 1fr 1.1fr;gap:4px}
+ .picker button{flex-direction:column;gap:0;line-height:1.25}
+ .picker i,.picker [aria-pressed=true] i{display:none}
+ .picker small{border:0;padding:0;font-weight:400}
+}
+header .bar > a:first-child{position:relative;top:4px}

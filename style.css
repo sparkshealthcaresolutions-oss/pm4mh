@@ -93,6 +93,8 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 [data-layout=dark]{background:#022c32;color:white}
 [data-layout=dark] .hero>div:first-child{position:relative;z-index:2}
 [data-layout=dark] h1{color:white}
+[data-layout=dark] .hero h1{letter-spacing:-.033em}
+[data-layout=dark] .hero p{color:var(--mint)}
 [data-layout=dark] .btn{background:var(--mint);color:var(--ink)}
 [data-layout=dark] .btn:hover{background:white}
 [data-layout=dark] .hero-art{isolation:auto}
@@ -275,7 +277,8 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 @media(max-width:600px){.spotlight .lead{font-size:1.18rem;line-height:1.48}}
 
 /* Paired light-navigation alternatives in the layout switcher. */
-[data-nav=light] header{background:white}
+[data-nav=light] .picker{background:white}
+[data-nav=light] header,[data-nav=light] nav{background:#eff6f6}
 .picker [data-option^="tree-dark"][aria-pressed=false] i{background-image:url(09-luminous-growth.png)}
 .picker small{font:inherit;font-size:.78rem;text-transform:none;letter-spacing:0;color:inherit;margin:0;border-left:1px solid var(--mint);padding-left:8px}
 .picker small::before{display:none}
@@ -305,5 +308,5 @@ header .bar > a:first-child{position:relative;top:4px}
 @media(max-width:850px){
  [data-variant=dna] .hero h1{font-size:min(9.8325vw,4.75rem)}
 }
-[data-variant=dna] .hero p{padding-left:0}
-[data-variant=dna] .hero p::before{content:none}
+body:is([data-variant=dna],[data-preview=dark]) .stage .hero p{padding-left:0}
+body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:none}

@@ -119,7 +119,6 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 [data-preview=dark] .stage .hero-art img{mask-image:linear-gradient(90deg,transparent,#000 28%,#000 85%,transparent),linear-gradient(transparent,#000 18%);mask-composite:intersect}
 [data-preview=dark] #mission{background:white}
 [data-preview=dark] #mission .grid{grid-template-columns:1fr;gap:12px;max-width:890px}
-[data-preview=dark] #mission h2{text-align:center}
 [data-preview=dark] #mission+section{background:#eff6f6}
 /* Tree: illustration leads into the headline and the mission text below */
 [data-preview=tree] .stage .hero-art{width:90%}
@@ -184,10 +183,6 @@ h2{align-self:start}
 }
 .hero p.accent-wrap,h2.accent-wrap,.lead.accent-wrap,.split h1+strong.accent-wrap{--accent-height:calc(1lh + 1cap)}
 .baseline-marker{display:inline-block;width:0;height:0;vertical-align:baseline}
-[data-preview=dark] #mission h2{
- width:fit-content;
- margin-inline:auto;
-}
 @media(max-width:850px){
  [data-preview=tree] .hero p{width:fit-content;text-align:left;text-wrap:balance}
 }

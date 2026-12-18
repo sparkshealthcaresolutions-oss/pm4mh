@@ -57,6 +57,15 @@ function renderLayout(layout){
  document.body.dataset.preview=treeDark?'dark':layout;
  document.body.dataset.variant=layout;
  document.querySelector('header img').src=layout!=='dna'?'pm4mh-logo-horizontal-reversed.svg':'pm4mh-logo-horizontal.svg';
+ const spotlight=document.querySelector('.spotlight');
+ const dark=document.body.dataset.preview==='dark';
+ if(spotlight) spotlight.dataset.layout=dark?'dark':'light';
+ const founder=document.querySelector('.founder');
+ if(founder){
+   const career=document.getElementById('career');
+   if(dark) founder.nextElementSibling.prepend(career);
+   else founder.querySelector('.split > div').append(career);
+ }
  if(!stage)return;
  stage.dataset.layout=document.body.dataset.preview;
  const photo=stage.querySelector('img');

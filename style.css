@@ -16,7 +16,7 @@ button{cursor:pointer}
 .menu{display:none}
 nav a:last-child,.btn,.menu{background:var(--teal);color:white;border:1px solid transparent;padding:10px 26px}
 .btn{display:inline-flex;gap:27px;font-size:1rem;font-weight:600;min-height:50px}
-.btn span{font:1.4rem/1 Arial}
+.btn svg{display:block;flex:none}
 .btn:hover,nav a:last-child:hover{border-color:white;outline:1px solid var(--teal)}
 :focus-visible{outline:3px solid #4c8f8a;outline-offset:5px}
 header{border-bottom:1px solid #dfeeee}
@@ -84,7 +84,7 @@ footer .btn{padding:10px;gap:8px;font-size:.9rem}
 .picker button{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:500;background:white;border:1px solid var(--mint);min-height:44px;padding:5px 15px;color:var(--teal)}
 .picker button:hover{border-color:var(--teal)}
 .picker [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
-.picker i{width:25px;height:25px;border-radius:50%;background:var(--teal) url(dna-filament.png) center/cover;box-shadow:0 0 0 1px var(--mint)}
+.picker i{width:25px;height:25px;border-radius:50%;background:var(--teal) url(dna-omics.png) center/cover;box-shadow:0 0 0 1px var(--mint)}
 .picker [data-option=dark-light-nav] i{background-size:auto 65%;background-color:#032f35;background-repeat:no-repeat}
 .picker [data-option=tree] i{background-image:url(08-rooted-in-science.png)}
 .stage{position:relative;isolation:isolate;overflow:hidden}
@@ -292,10 +292,9 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 header .bar > a:first-child{position:relative;top:4px}
 
 [data-variant=dna] .hero h1{font-size:min(5.681vw,5.521875rem)}
-[data-variant=dna] .hero-emphasis{
- font-weight:300;
- color:#418680;
-}
+[data-variant=dna] .hero-emphasis{font-weight:300}
+[data-variant=dna] .hero-emphasis{color:#418680}
+[data-variant=dark] .stage .hero p{color:#C8E879}
 @media(max-width:850px){
  [data-variant=dna] .hero h1{font-size:min(9.8325vw,4.75rem)}
 }
@@ -311,6 +310,7 @@ body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:n
 .picker .oak-picker button{padding:4px 13px;min-height:34px;font-size:.85rem}
 .oak-picker button::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#c2dabc 50%,#72d4db 50%)}
 .oak-picker [data-oak=original]::before{background:linear-gradient(90deg,#d8eb59 50%,#35cbe3 50%)}
+.founder[data-layout=dark],
 .stage[data-oak=sage]{
  --canopy:clamp(50%,calc(50% + 25vw),calc(50% + 390px));
  --level:40%;
@@ -323,8 +323,10 @@ body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:n
   linear-gradient(115deg,#032e35 0%,#011f2b 42%,#05373e 76%,#012534);
 }
 .stage[data-oak=sage]::before{content:none}
+.stage[data-oak=sage] .hero-art{width:min(94%,525px)}
+.founder .hero-art,
 .stage[data-oak=sage] .hero-art{
- width:min(94%,525px);border-radius:50%;
+ border-radius:50%;
  background:
   radial-gradient(ellipse 38% 45% at 31% 34%,#b3dba342,transparent 78%),
   radial-gradient(ellipse 42% 49% at 72% 37%,#37c9eb42,transparent 73%),
@@ -339,19 +341,24 @@ body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:n
   radial-gradient(circle at 88% 69%,#8ae8ef42,transparent 1.3%);
 }
 /* The circular rim casts shade only outside the lens. */
+.founder[data-layout=dark] .hero-art:before,
 .stage[data-oak=sage] .hero-art:before{
  inset:3% 7% 11%;width:auto;height:auto;z-index:1;
  border-color:#d1f4ee63;
  box-shadow:0 0 0 150vmax #001e295e, inset 0 0 44px #88e7db18;
 }
+.founder[data-layout=dark] .hero-art:after,
 .stage[data-oak=sage] .hero-art:after{
  inset:-1% 10% 14% 3%;width:auto;height:auto;border-color:#a8e2dd45;
 }
+.founder.spotlight .hero-art img,
 [data-preview=dark] .stage[data-oak=sage] .hero-art img{
+ position:absolute;border-radius:0;
  width:100%;height:100%;inset:0;transform:translateY(2.5%) scale(1.386);object-fit:contain;
  z-index:0;filter:saturate(1.85) hue-rotate(-19deg) brightness(1.08);
  mask-image:linear-gradient(90deg,black 49%,transparent 53%);
 }
+.founder.spotlight .hero-art img.oak-right,
 [data-preview=dark] .stage .hero-art img.oak-right{
  filter:hue-rotate(12deg) saturate(1.55) brightness(1.09);
  mask-image:linear-gradient(90deg,transparent 47%,black 51%);
@@ -405,7 +412,7 @@ footer .bar{min-height:184px}
 [data-variant=dark] .stage{background:#01292f}
 [data-variant=dark] .stage .hero-art{width:94%}
 [data-variant=dark] .stage .hero-art img{
- transform:translateX(-50%) rotate(-9deg);width:252%;height:108%;top:-2%;object-fit:fill;
+ transform:translateX(-50%) rotate(-9deg);width:228%;height:108%;top:-2%;object-fit:fill;
  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 87%,transparent),
   linear-gradient(transparent,#000 8%,#000 87%,transparent);
  mask-composite:intersect;
@@ -413,8 +420,15 @@ footer .bar{min-height:184px}
 [data-variant=dark] .stage .hero-art:before{
  box-shadow:0 0 0 150vmax #001f246e;border-color:#c1f4ef87;
 }
+/* Keep the DNA Dark circles close to the lens and mask their interiors. */
 [data-variant=dark] .stage .hero-art:after{
- inset:3% 2% 2% 3%;width:auto;height:auto;border-color:#b0eeeb63;
+ inset:-3% auto auto -3.75%;box-sizing:border-box;border-color:var(--aqua);
+ mask-image:radial-gradient(ellipse 50% 50% at 53.75% 53%,transparent calc(100% - .5px),black 100%);
+}
+[data-variant=dark] .stage .lens-fill{
+ position:absolute;inset:2.25% auto auto 4.5%;width:100%;height:100%;border-radius:50%;
+ background:var(--mint);opacity:.12;pointer-events:none;z-index:1;
+ mask-image:radial-gradient(ellipse 50% 50% at 45.5% 47.75%,transparent calc(100% - .5px),black 100%);
 }
 @media(min-width:851px){
  [data-variant=dark] .stage .hero{padding-block:clamp(38px,3.1vw,55px)}
@@ -442,12 +456,35 @@ footer .bar{min-height:184px}
   max-width:max(270px,calc((var(--fold) - 40px) / 1.38));
  }
  [data-variant=dark] .stage .hero-art img{
-  height:max(108%,calc(var(--fold) - 12%));top:52%;transform:translate(-50%,-50%) rotate(-9deg);
+  height:clamp(108%,calc(var(--fold) - 12%),120%);top:52%;transform:translate(-50%,-50%) rotate(-9deg);
  }
 }
 @media(max-width:850px){
  body[data-variant] .stage .hero{padding-block:clamp(24px,4dvh,48px);gap:clamp(26px,5dvh,55px)}
  body[data-variant=tree-dark] .stage .hero{padding-bottom:clamp(51px,12vw,90px);gap:clamp(44px,12vw,90px)}
  body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-bottom:0;grid-template-rows:auto auto}
- body[data-variant=dark] .stage .hero-art img{height:max(122%,calc((var(--scene-height) + var(--scene-top)) * 1.14));top:-13%}
+ body[data-variant=dark] .stage .hero-art img{height:120%;top:-10%}
+}
+
+/* Echo selected root filaments across the trunk without duplicating the canopy. */
+.founder.spotlight .hero-art img.oak-roots,
+[data-preview=dark] .stage[data-oak=sage] .hero-art img.oak-roots{
+ transform:translateY(2.5%) scale(-1.386,1.386);
+ filter:saturate(1.85) brightness(1.28);
+ mask-image:linear-gradient(transparent 64%,#000 74%),
+ radial-gradient(ellipse 36% 33% at 50% 74%,#000 24%,transparent 100%),
+ repeating-conic-gradient(at 50% 66%,#000 0deg 6deg,#0002 10deg 17deg,#000 22deg);
+ mask-composite:intersect;
+ opacity:.86;
+}
+.founder[data-layout=light] .hero-art{
+ background:radial-gradient(ellipse at 62% 29%,#188984,#073642 78%);
+ overflow:hidden;
+}
+.founder[data-layout=light] .hero-art img{transform:translateY(2%) scale(1.03)}
+.founder[data-layout=light] .hero-art img.oak-roots{transform:translateY(2%) scale(-1.03,1.03)}
+.founder[data-layout=dark] .split{padding-block:max(85px,7vw)}
+@media(max-width:850px){
+ .founder[data-layout=dark]{--canopy:50%;--level:76%}
+ .founder[data-layout=dark] .split{padding-block:42px 68px;gap:76px}
 }

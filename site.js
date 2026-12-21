@@ -53,7 +53,7 @@ function chosenLayout(){
  let choice=new URL(location.href).searchParams.get('hero');
  try { choice ||= localStorage.getItem(key); } catch {}
  if(choice==='dark'||choice==='tree-dark') choice+='-light-nav';
- return Array.from(options).some(b=>b.dataset.option===choice)?choice:'dna';
+ return Array.from(options).some(b=>b.dataset.option===choice)?choice:'dark-light-nav';
 }
 function updateChoice(layout){
  try { localStorage.setItem(key,layout); } catch {}
@@ -101,16 +101,18 @@ function renderLayout(layout){
  const splitOak=treeDark && lightNav;
  stage.dataset.oak=splitOak?oak:'original';
  picker.querySelectorAll('[data-oak]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oak===oak));
- photo.src=treeDark?oakImages[stage.dataset.oak]:layout==='tree'?'08-rooted-in-science.png':'dna-filament.png';
+ photo.src=treeDark?oakImages[stage.dataset.oak]:layout==='tree'?'08-rooted-in-science.png':'dna-omics.png';
  // Two aligned, softly masked halves share the same image file.
- stage.querySelector('.oak-right')?.remove();
+ stage.querySelectorAll('.oak-right,.oak-roots').forEach(layer=>layer.remove());
  if(splitOak && oak!=='original'){
    const right=photo.cloneNode();
    right.className='oak-right';
    right.alt='';
-   photo.after(right);
+   const roots=right.cloneNode();
+   roots.className='oak-roots';
+   photo.after(right,roots);
  }
- photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':'A continuous DNA double helix with RNA and protein structures';
+ photo.alt=splitOak?'Two interwoven branches of one oak represent physical and mental health':treeDark?'Luminous tree with molecular branches and glowing roots':layout==='tree'?'A tree with molecular branches and fine branching roots':'A continuous DNA double helix with RNA, a folded protein and two small molecules';
  positionScene();
 }
 options.forEach(button=>button.onclick=()=>{

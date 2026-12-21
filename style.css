@@ -280,6 +280,7 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 /* Dark heroes pair with the mint navigation. */
 [data-nav=light] .picker{background:white}
 [data-nav=light] header,[data-nav=light] nav{background:#eff6f6}
+[data-variant=dark] :is(header,nav){background:white}
 .picker [data-option=tree-dark-light-nav][aria-pressed=false] i{background:#07373c url(oak-sage.png) center/cover}
 @media(max-width:1160px){
  .picker div{display:grid;width:min(96%,610px);margin:auto;grid-template-columns:repeat(4,1fr)}

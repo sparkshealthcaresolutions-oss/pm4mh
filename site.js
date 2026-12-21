@@ -18,7 +18,7 @@ document.querySelector('form')?.addEventListener('submit',async e=>{
 
 document.querySelector('footer time').textContent=new Date().getFullYear();
 const stage=document.querySelector('.stage');
-document.body.insertAdjacentHTML('afterbegin',`<aside class="picker" aria-label="Site design preview">
+document.body.insertAdjacentHTML('afterbegin',`<aside hidden class="picker" aria-label="Site design preview">
 <div role="group" aria-label="Switch site layout">
 <span>Switch layout</span>
 <button data-option="dna"><i></i>DNA light</button>
@@ -49,11 +49,9 @@ if(stage){
    renderLayout('tree-dark-light-nav');
  });
 }
+// The public site uses DNA dark regardless of older preview links or preferences.
 function chosenLayout(){
- let choice=new URL(location.href).searchParams.get('hero');
- try { choice ||= localStorage.getItem(key); } catch {}
- if(choice==='dark'||choice==='tree-dark') choice+='-light-nav';
- return Array.from(options).some(b=>b.dataset.option===choice)?choice:'dark-light-nav';
+ return 'dark-light-nav';
 }
 function updateChoice(layout){
  try { localStorage.setItem(key,layout); } catch {}

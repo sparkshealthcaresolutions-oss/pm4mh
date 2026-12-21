@@ -296,7 +296,7 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 header .bar > a:first-child{position:relative;top:4px}
 
 [data-variant=dna] .hero h1{font-size:min(5.681vw,5.521875rem)}
-:is([data-variant=dna],[data-variant=dark]) .hero-emphasis{font-weight:300}
+[data-variant=dna] .hero-emphasis{font-weight:300}
 [data-variant=dna] .hero-emphasis{color:#418680}
 [data-variant=dark] .stage .hero p{color:#C8E879}
 @media(max-width:850px){

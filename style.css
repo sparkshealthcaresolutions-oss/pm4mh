@@ -30,7 +30,7 @@ header{border-bottom:1px solid #dfeeee}
 .hero-art:after{inset:-4% auto auto -5%;border:1px solid var(--aqua)}
 h1,h2{font-weight:500;line-height:1.06;letter-spacing:-.047em;color:var(--teal);margin:0 0 28px;text-wrap:balance}
 h1{font-size:clamp(3.4rem,5.5vw,5.8rem)}
-.hero p{font-size:clamp(1.28rem,1.8vw,1.95rem);line-height:1.36;max-width:23em;margin:0 0 38px;font-weight:400;letter-spacing:-.012em;text-wrap:balance}
+.hero p,.investment-tagline{font-size:clamp(1.28rem,1.8vw,1.95rem);line-height:1.36;max-width:23em;margin:0 0 38px;font-weight:400;letter-spacing:-.012em;text-wrap:balance}
 footer .btn{background:var(--mint);color:var(--ink)}
 footer .btn:hover{background:white}
 .grid,.split{display:grid;grid-template-columns:32% 1fr;gap:6%;padding-block:clamp(66px,6.5vw,110px)}
@@ -68,14 +68,14 @@ nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:22px 7% 36
 .menu[aria-expanded=true]+nav{display:flex;flex-direction:column}
 .grid,.split{grid-template-columns:1fr;gap:26px;padding-block:55px}
 h2{margin-bottom:16px}
-.hero p{max-width:25em;font-size:1.2rem;margin-bottom:26px}
+.hero p,.investment-tagline{max-width:25em;font-size:1.2rem;margin-bottom:26px}
 .split img{max-width:430px}
 .reading{padding-bottom:55px}
 .wash .reading{padding-top:55px}
 footer img{width:100px}
 footer .btn{padding:10px;gap:8px;font-size:.9rem}
 }
-@media(max-width:480px){.hero p{font-size:1.075rem}header img{width:152px}.bar{min-height:76px}body{font-size:1.06rem}h1{font-size:2.9rem}}
+@media(max-width:480px){.hero p,.investment-tagline{font-size:1.075rem}header img{width:152px}.bar{min-height:76px}body{font-size:1.06rem}h1{font-size:2.9rem}}
 
 /* Local layout comparison */
 .picker{background:#eff6f6;padding:9px 0;border-bottom:1px solid #dfeeee}
@@ -298,7 +298,13 @@ header .bar > a:first-child{position:relative;top:4px}
 [data-variant=dna] .hero h1{font-size:min(5.681vw,5.521875rem)}
 [data-variant=dna] .hero-emphasis{font-weight:300}
 [data-variant=dna] .hero-emphasis{color:#418680}
-[data-variant=dark] .stage .hero p{color:#C8E879}
+[data-variant=dark] .stage .hero p,.spotlight[data-layout=dark] .investment-tagline{color:#C8E879}
+.investment-question{font-size:clamp(1.4rem,2.1vw,1.9rem);font-weight:700;color:var(--teal);line-height:1.32;letter-spacing:-.02em}
+.initiatives .sub{margin-top:0;line-height:1.18}
+.initiatives ul{list-style:disc;padding-left:1.2em;margin:0 0 2em}
+.initiatives li{padding-left:.35em;text-wrap:pretty}
+.initiatives li::before{content:none}
+.initiatives li::marker{color:var(--teal)}
 @media(max-width:850px){
  [data-variant=dna] .hero h1{font-size:min(9.8325vw,4.75rem)}
 }

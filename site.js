@@ -7,15 +7,6 @@ menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')==='false');
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}
 });
-document.querySelector('form')?.addEventListener('submit',async e=>{
- e.preventDefault();
- const output=document.querySelector('output'), message=document.querySelector('textarea');
- try {
- await navigator.clipboard.writeText(document.querySelector('select').value+'\n\n'+message.value);
- output.textContent='Inquiry copied. No message was sent.';
- } catch { message.select();output.textContent='Select Copy from your device’s menu to copy the message.' }
-});
-
 document.querySelector('footer time').textContent=new Date().getFullYear();
 const stage=document.querySelector('.stage');
 document.body.insertAdjacentHTML('afterbegin',`<aside hidden class="picker" aria-label="Site design preview">
@@ -58,7 +49,7 @@ function updateChoice(layout){
  options.forEach(b=>b.setAttribute('aria-pressed',b.dataset.option===layout));
  document.querySelectorAll('a[href]').forEach(a=>{
    const href=a.getAttribute('href');
-   if(!/^(index|about|philanthropy|contact|privacy)\.html([?#]|$)/.test(href))return;
+   if(!/^(index|about|philanthropy|privacy)\.html([?#]|$)/.test(href))return;
    const url=new URL(href,location.href);
    url.searchParams.set('hero',layout);
    a.setAttribute('href',href.split(/[?#]/)[0]+url.search+url.hash);
@@ -86,12 +77,6 @@ function renderLayout(layout){
  const spotlight=document.querySelector('.spotlight');
  const dark=document.body.dataset.preview==='dark';
  if(spotlight) spotlight.dataset.layout=dark?'dark':'light';
- const founder=document.querySelector('.founder');
- if(founder){
-   const career=document.getElementById('career');
-   if(dark) founder.nextElementSibling.prepend(career);
-   else founder.querySelector('.split > div').append(career);
- }
  if(!stage)return;
  stage.dataset.layout=document.body.dataset.preview;
  sizeHero();
@@ -147,4 +132,37 @@ document.querySelectorAll('.hero p,h2,.lead,.split h1+strong').forEach(target=>{
  marker.setAttribute('aria-hidden','true');
  target.prepend(marker);
  alignAccents.observe(target);
+});
+
+// Let the browser handle mailto first. Offer alternatives if the visitor stays here.
+const emailHelp=document.createElement('aside');
+emailHelp.hidden=true;
+emailHelp.className='email-help';
+emailHelp.setAttribute('aria-label','Email options');
+emailHelp.innerHTML=`<button type="button" aria-label="Close email options">×</button>
+  <div role="status">Email app didn’t open?</div>
+  <span></span><a target="_blank" rel="noopener noreferrer">Open in Gmail ↗</a>`;
+document.body.append(emailHelp);
+let helpTimer;
+function hideEmailHelp(){
+ clearTimeout(helpTimer);
+ emailHelp.hidden=true;
+}
+emailHelp.querySelector('button').onclick=hideEmailHelp;
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')hideEmailHelp();
+});
+window.addEventListener('blur',hideEmailHelp);
+document.addEventListener('visibilitychange',hideEmailHelp);
+document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
+ link.addEventListener('click',()=>{
+   hideEmailHelp();
+   if(menu.getAttribute('aria-expanded')==='true')toggle(false);
+   const mail=new URL(link.href);
+   const gmail=new URL('https://mail.google.com/mail/');
+   gmail.search=new URLSearchParams({view:'cm',fs:'1',to:mail.pathname,su:mail.searchParams.get('subject')});
+   emailHelp.querySelector('span').textContent=mail.pathname;
+   emailHelp.querySelector('a').href=gmail.href;
+   helpTimer=setTimeout(()=>{if(!document.hidden)emailHelp.hidden=false},1200);
+ });
 });

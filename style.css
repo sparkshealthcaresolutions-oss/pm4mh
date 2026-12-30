@@ -258,7 +258,7 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 .spotlight[data-layout=dark]{position:relative;isolation:isolate;overflow:hidden;background:#01292f}
 .spotlight[data-layout=dark] .split>div:first-child{position:relative;z-index:2}
 .spotlight[data-layout=dark] :is(strong,small){color:var(--mint)}
-/* Both subpage illustrations use the same lens and optical center. */
+/* The homepage, About and Philanthropy share one lens. */
 .spotlight[data-layout=dark] .hero-art{width:min(74%,440px)}
 .spotlight[data-layout=dark] .hero-art:before{z-index:1}
 .vision[data-layout=dark] .hero-art{--oak-scale:1.355;--oak-offset:5%}
@@ -416,62 +416,20 @@ footer .bar{min-height:184px}
 @media(max-width:1120px){.footer-row{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
 @media(max-width:580px){.footer-links{display:grid;grid-template-columns:1fr auto;gap:8px 20px}}
 
-/* DNA dark: keep the continuous strand visible beyond the lens. */
-[data-variant=dark] .stage{background:#01292f}
-[data-variant=dark] .stage .hero-art{width:94%}
-[data-variant=dark] .stage .hero-art img{
- transform:translateX(-50%) rotate(-9deg);width:228%;height:108%;top:-2%;object-fit:fill;
- mask-image:linear-gradient(90deg,transparent,#000 10%,#000 87%,transparent),
-  linear-gradient(transparent,#000 8%,#000 87%,transparent);
- mask-composite:intersect;
-}
-[data-variant=dark] .stage .hero-art:before{
- box-shadow:0 0 0 150vmax #001f246e;border-color:#c1f4ef87;
-}
-/* Keep the DNA Dark circles close to the lens and mask their interiors. */
-[data-variant=dark] .stage .hero-art:after{
- inset:-3% auto auto -3.75%;box-sizing:border-box;border-color:var(--aqua);
- mask-image:radial-gradient(ellipse 50% 50% at 53.75% 53%,transparent calc(100% - .5px),black 100%);
-}
-[data-variant=dark] .stage .lens-fill{
- position:absolute;inset:2.25% auto auto 4.5%;width:100%;height:100%;border-radius:50%;
- background:var(--mint);opacity:.12;pointer-events:none;z-index:1;
- mask-image:radial-gradient(ellipse 50% 50% at 45.5% 47.75%,transparent calc(100% - .5px),black 100%);
-}
-@media(min-width:851px){
- [data-variant=dark] .stage .hero{padding-block:clamp(38px,3.1vw,55px)}
- [data-variant=dark] .stage::before{
-  background:linear-gradient(119deg,#01292f 21%,#01292ff5 32%,#01292f99 40%,transparent 53%);
- }
- [data-variant=dark] .stage .hero-art{left:-5%}
-}
-@media(max-width:850px){
- [data-variant=dark] .stage .hero{padding-bottom:32px;gap:58px}
- [data-variant=dark] .stage .hero-art{width:min(90%,405px)}
- [data-variant=dark] .stage .hero-art img{
-  width:205%;height:120%;top:-7%;transform:translateX(-50%);
-  mask-image:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
- }
-}
-
 /* Fill the first viewport below the actual preview controls and masthead. */
 .stage{--fold:calc(100dvh - var(--top-bars,0px))}
 .stage .hero{min-height:var(--fold);align-content:center}
 @media(min-width:851px){
  body[data-variant] .stage .hero{padding-block:clamp(24px,4vh,60px)}
- .stage .hero-art{max-width:max(300px,calc(var(--fold) - 72px))}
+
  body[data-variant=tree-dark] .stage[data-oak=sage] .hero-art{
   max-width:max(270px,calc((var(--fold) - 40px) / 1.38));
- }
- [data-variant=dark] .stage .hero-art img{
-  height:clamp(108%,calc(var(--fold) - 12%),120%);top:52%;transform:translate(-50%,-50%) rotate(-9deg);
  }
 }
 @media(max-width:850px){
  body[data-variant] .stage .hero{padding-block:clamp(24px,4dvh,48px);gap:clamp(26px,5dvh,55px)}
  body[data-variant=tree-dark] .stage .hero{padding-bottom:clamp(51px,12vw,90px);gap:clamp(44px,12vw,90px)}
- body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-bottom:0;grid-template-rows:auto auto}
- body[data-variant=dark] .stage .hero-art img{height:120%;top:-10%}
+ body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-bottom:64px;grid-template-rows:auto auto}
 }
 
 /* Echo selected root filaments across the trunk without duplicating the canopy. */
@@ -497,3 +455,49 @@ footer .bar{min-height:184px}
 .email-help button{float:right;font-size:1.5rem;line-height:1;background:none;border:none}
 .email-help div,.email-help a{font-weight:600}
 .email-help span{display:block;user-select:all;overflow-wrap:anywhere;margin:5px 0 10px}
+
+
+/* Move the wide illustration behind the shared lens. */
+@media(min-width:851px){
+ .stage .hero.split{grid-template-columns:minmax(0,1fr) 1.12fr}
+ .stage .hero.split>div:first-child{min-width:0;width:min(49.88vw,777px)}
+}
+/* Keep the protein near the lens center and let the helix bleed past the viewport. */
+.molecular-scene{--reach:max(89%,29vw,calc(50vw - 340px))}
+@media(max-width:850px){
+ .molecular-scene{--reach:max(89%,calc(50vw + 2px))}
+}
+.stage.spotlight[data-layout=dark] .molecular-scene img{
+ left:auto;right:calc(50% - var(--reach));top:50%;
+ width:calc(189% + var(--reach));height:auto;transform:translateY(-40%);
+ mask-image:linear-gradient(90deg,transparent 38%,#000 55%),
+            linear-gradient(transparent,#000 5%,#000 94%,transparent);
+ mask-composite:intersect;
+}
+
+/* Opposite rotations keep the lens and its offset rim upright during the scan. */
+@keyframes molecular-scan{
+ from{transform:translateY(5%) rotate(-120deg) translateX(10%) rotate(120deg)}
+ to{transform:translateY(5%) rotate(240deg) translateX(10%) rotate(-240deg)}
+}
+.scan-control{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .stage .molecular-scene::before,.stage .molecular-scene::after{
+  animation:molecular-scan 80s linear infinite;
+ }
+ .stage.scan-paused .molecular-scene::before,.stage.scan-paused .molecular-scene::after{animation-play-state:paused}
+ .scan-control:not([hidden]){
+  display:grid;place-items:center;position:absolute;bottom:12px;right:14px;z-index:3;
+  width:40px;height:40px;border:1px solid #bfdcdc59;border-radius:50%;background:#01292f88;color:var(--mint)
+ }
+ .scan-control:hover,.scan-control:focus-visible{background:#01292f;border-color:currentColor}
+ .scan-control::before{content:"";width:5px;height:12px;border-inline:2px solid currentColor}
+ .scan-paused .scan-control::before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:none;margin-left:3px}
+}
+
+/* Light follows the aperture, with the strongest lift at its center. */
+.stage.spotlight .molecular-scene::before{
+ -webkit-backdrop-filter:brightness(1.23) saturate(1.12);
+ backdrop-filter:brightness(1.23) saturate(1.12);
+ background:radial-gradient(circle,#b1ffe823, #75e1df0d 54%,transparent 88%);
+}

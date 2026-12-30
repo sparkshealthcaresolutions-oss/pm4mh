@@ -80,6 +80,7 @@ function renderLayout(layout){
  if(!stage)return;
  stage.dataset.layout=document.body.dataset.preview;
  sizeHero();
+ if(stage.querySelector('.molecular-scene'))return;
  const photo=stage.querySelector('img');
  const splitOak=treeDark && lightNav;
  stage.dataset.oak=splitOak?oak:'original';
@@ -111,9 +112,12 @@ if(stage){
  const bars=new ResizeObserver(sizeHero);
  bars.observe(picker);
  bars.observe(document.querySelector('header'));
- const resize=new ResizeObserver(positionScene);
- resize.observe(stage);
- resize.observe(stage.querySelector('.hero-art'));
+ const art=stage.querySelector('.hero-art');
+ if(art){
+   const resize=new ResizeObserver(positionScene);
+   resize.observe(stage);
+   resize.observe(art);
+ }
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)renderLayout(chosenLayout())});
 
@@ -166,3 +170,13 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
    helpTimer=setTimeout(()=>{if(!document.hidden)emailHelp.hidden=false},1200);
  });
 });
+
+const scanControl=document.querySelector('.scan-control');
+if(scanControl){
+ scanControl.hidden=false;
+ scanControl.addEventListener('click',()=>{
+  const paused=stage.classList.toggle('scan-paused');
+  scanControl.title=paused?'Resume lens movement':'Pause lens movement';
+  scanControl.setAttribute('aria-label',scanControl.title);
+ });
+}

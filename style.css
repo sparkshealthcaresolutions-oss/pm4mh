@@ -483,7 +483,7 @@ footer .bar{min-height:184px}
 .scan-control{display:none}
 @media(prefers-reduced-motion:no-preference){
  .stage .molecular-scene::before,.stage .molecular-scene::after{
-  animation:molecular-scan 80s linear infinite;
+  animation:molecular-scan 69.6s linear infinite;
  }
  .stage.scan-paused .molecular-scene::before,.stage.scan-paused .molecular-scene::after{animation-play-state:paused}
  .scan-control:not([hidden]){

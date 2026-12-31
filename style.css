@@ -268,6 +268,7 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
  height:146%;top:-23%;transform:translateX(-50%);
  mask-image:radial-gradient(ellipse closest-side,#000 71%,transparent 100%);
 }
+.spotlight[data-layout=dark] .hero-art img.philanthropy-flower{height:130%;top:-15%;transform:translateX(-50%) scaleX(-1)}
 .spotlight[data-layout=dark]+.reading{padding-top:clamp(48px,5vw,84px)}
 @media(max-width:850px){
  .spotlight[data-layout=dark] .split{gap:64px;padding-block:42px 68px}
@@ -479,9 +480,19 @@ footer .bar{min-height:184px}
 .stage.spotlight[data-layout=dark] .molecular-scene img{
  left:auto;right:calc(50% - var(--reach));top:50%;
  width:calc(189% + var(--reach));height:auto;transform:translateY(-40%);
- mask-image:linear-gradient(90deg,transparent 38%,#000 55%),
+ /* The diagonal transition follows the helix below the protein. */
+ --helix-tone:linear-gradient(151deg,black 60%,rgba(0,0,0,.73) 68%);
+ mask-image:var(--helix-tone),linear-gradient(90deg,transparent 38%,#000 55%),
             linear-gradient(transparent,#000 5%,#000 94%,transparent);
  mask-composite:intersect;
+}
+
+.stage.spotlight[data-layout=dark] .molecular-scene img.helix-light{
+ --helix-tone:linear-gradient(151deg,transparent 61%,black 68%);
+ mix-blend-mode:screen;
+ filter:contrast(2.15) brightness(1.55) saturate(1.22) blur(.65px);
+ opacity:.55;
+ pointer-events:none;
 }
 
 /* Opposite rotations keep the lens and its offset rim upright during the scan. */
@@ -492,7 +503,7 @@ footer .bar{min-height:184px}
 .scan-control{display:none}
 @media(prefers-reduced-motion:no-preference){
  .stage .molecular-scene::before,.stage .molecular-scene::after{
-  animation:molecular-scan 60s linear infinite;
+  animation:molecular-scan 52s linear infinite;
  }
  .stage.scan-paused .molecular-scene::before,.stage.scan-paused .molecular-scene::after{animation-play-state:paused}
  .scan-control:not([hidden]){

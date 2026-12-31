@@ -263,7 +263,7 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 .stage.spotlight[data-layout=dark] .hero-art:before{z-index:1}
 .spotlight:not(.stage) .hero-art::before,
 .spotlight:not(.stage) .hero-art::after{content:none}
-.vision[data-layout=dark] .hero-art{--oak-scale:1.355;--oak-offset:5%}
+.vision[data-layout=dark] .hero-art{--oak-scale:1.46;--oak-offset:5%}
 .spotlight[data-layout=dark] .hero-art img{
  height:146%;top:-23%;transform:translateX(-50%);
  mask-image:radial-gradient(ellipse closest-side,#000 71%,transparent 100%);

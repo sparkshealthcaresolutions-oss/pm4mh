@@ -551,7 +551,7 @@ footer .bar{min-height:184px}
  .vision .split>div:first-child{display:contents}
  .vision .split h1{margin:0}
  .vision .split p{grid-row:4;margin:0}
- .vision[data-layout=dark] .hero-art{grid-row:3;width:min(88%,390px);margin-block:min(13vw,66px) min(15vw,76px)}
+ .vision[data-layout=dark] .hero-art{grid-row:3;width:min(72%,320px);margin-block:min(11vw,50px) min(13vw,60px)}
  .spotlight[data-layout=dark]:has(.philanthropy-flower) .split{padding-bottom:min(9vw,48px)}
  .spotlight[data-layout=dark] .hero-art:has(.philanthropy-flower){margin-top:clamp(-42px,-8vw,-24px)}
  .spotlight[data-layout=dark]+article.reading{padding-top:0}

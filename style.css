@@ -552,12 +552,8 @@ footer .bar{min-height:184px}
  .vision .split h1{margin:0}
  .vision .split p{grid-row:4;margin:0}
  .vision[data-layout=dark] .hero-art{grid-row:3;width:min(72%,320px);margin-block:min(11vw,50px) min(13vw,60px)}
- .spotlight[data-layout=dark]:has(.philanthropy-flower) .split{padding-bottom:min(9vw,48px)}
- .spotlight[data-layout=dark] .hero-art:has(.philanthropy-flower){margin-top:clamp(-42px,-8vw,-24px)}
- .spotlight[data-layout=dark]+article.reading{padding-top:0}
- .spotlight[data-layout=dark]+article .investment-question{
-  background:#01292f;color:white;margin:0 0 36px;padding:10px 0 36px;
-  box-shadow:0 0 0 50vw #01292f;clip-path:inset(0 -50vw);
-  font-size:clamp(1.125rem,4.9vw,1.4rem);line-height:1.4
- }
+ .spotlight[data-layout=dark] .split:has(.investment-tagline){gap:0;padding-bottom:36px}
+ .spotlight .split>div:has(>.investment-tagline){display:contents}
+ .spotlight .investment-tagline{grid-row:4}
+ .spotlight .hero-art:has(.philanthropy-flower){grid-row:3;margin-block:8px min(10vw,48px)}
 }

@@ -271,7 +271,12 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 .spotlight[data-layout=dark] .hero-art img.philanthropy-flower{height:130%;top:-15%;transform:translateX(-50%) scaleX(-1)}
 .spotlight[data-layout=dark]+.reading{padding-top:clamp(48px,5vw,84px)}
 @media(max-width:850px){
- .spotlight[data-layout=dark] .split{gap:64px;padding-block:42px 68px}
+ .spotlight[data-layout=dark] .split{gap:clamp(42px,10.8vw,56px);padding-block:28px 68px}
+ .spotlight small::before{margin-bottom:12px}
+ .spotlight small{margin-bottom:10px}
+ .spotlight h1{margin-bottom:14px}
+ .spotlight .investment-tagline{margin-bottom:0}
+ .spotlight .hero p{margin-bottom:18px}
  .spotlight[data-layout=dark] .hero-art{width:min(68%,310px)}
 }
 
@@ -433,7 +438,7 @@ footer .bar{min-height:184px}
 @media(max-width:850px){
  body[data-variant] .stage .hero{padding-block:clamp(24px,4dvh,48px);gap:clamp(26px,5dvh,55px)}
  body[data-variant=tree-dark] .stage .hero{padding-bottom:clamp(51px,12vw,90px);gap:clamp(44px,12vw,90px)}
- body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-bottom:64px;grid-template-rows:auto auto}
+ body[data-variant=dark] .stage .hero{align-content:space-evenly;padding-block:28px 64px;gap:clamp(40px,10vw,54px);grid-template-rows:auto auto}
 }
 
 /* Echo selected root filaments across the trunk without duplicating the canopy. */
@@ -520,4 +525,43 @@ footer .bar{min-height:184px}
  -webkit-backdrop-filter:brightness(1.23) saturate(1.12);
  backdrop-filter:brightness(1.23) saturate(1.12);
  background:radial-gradient(circle,#b1ffe823, #75e1df0d 54%,transparent 88%);
+}
+
+/* Leave room for roots and petals on shorter portrait screens. */
+@media(max-width:850px) and (orientation:portrait){
+ .vision[data-layout=dark] .hero-art{max-width:max(142px,calc(76svh - 349px))}
+ .spotlight:not(.vision,.stage)[data-layout=dark] .hero-art{max-width:max(150px,calc(82svh - 300px))}
+ .stage.spotlight[data-layout=dark] .molecular-scene{
+  --reach:calc(50vw - 6px);
+  width:min(56vw,310px,max(145px,calc(71svh - 260px)));
+ }
+ .stage.spotlight[data-layout=dark] .molecular-scene img{
+  mask-image:var(--helix-tone),linear-gradient(90deg,transparent 38%,#000 55%,#000 93%,transparent),
+             linear-gradient(transparent,#000 5%,#000 87%,transparent);
+ }
+ body[data-variant=dark] .stage .hero{padding-bottom:clamp(76px,24vw,134px)}
+}
+@media(max-width:850px) and (max-height:740px) and (orientation:portrait){
+ .vision[data-layout=dark] .split p{font-size:1.03rem;line-height:1.4}
+ .spotlight[data-layout=dark] .split{padding-top:20px;gap:32px}
+ body[data-variant=dark] .stage .hero{padding-top:20px;gap:32px}
+}
+
+@media(max-width:850px){
+ .vision[data-layout=dark] .split{gap:0;padding-bottom:36px}
+ .vision .split>div:first-child{display:contents}
+ .vision .split h1{margin:0}
+ .vision .split p{grid-row:4;margin:0}
+ .vision[data-layout=dark] .hero-art{grid-row:3;margin-block:min(10vw,46px) min(12vw,55px)}
+ .spotlight[data-layout=dark]:has(.philanthropy-flower) .split{padding-bottom:min(9vw,48px)}
+ .spotlight[data-layout=dark] .hero-art:has(.philanthropy-flower){margin-top:clamp(-42px,-8vw,-24px)}
+ .spotlight[data-layout=dark]+article.reading{padding-top:0}
+ .spotlight[data-layout=dark]+article .investment-question{
+  background:#01292f;color:white;margin:0 0 36px;padding:10px 0 36px;
+  box-shadow:0 0 0 50vw #01292f;clip-path:inset(0 -50vw);
+  font-size:clamp(1.125rem,4.9vw,1.4rem);line-height:1.4
+ }
+}
+@media(max-width:850px) and (max-height:740px) and (orientation:portrait){
+ .vision[data-layout=dark] .hero-art{margin-block:28px 34px}
 }

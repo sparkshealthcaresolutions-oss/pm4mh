@@ -258,9 +258,11 @@ body[data-preview=tree] :is(.hero p,h2,.lead,.split h1+strong,.contact-intro)::b
 .spotlight[data-layout=dark]{position:relative;isolation:isolate;overflow:hidden;background:#01292f}
 .spotlight[data-layout=dark] .split>div:first-child{position:relative;z-index:2}
 .spotlight[data-layout=dark] :is(strong,small){color:var(--mint)}
-/* The homepage, About and Philanthropy share one lens. */
+/* Keep the same illustration scale, with the lens on the homepage only. */
 .spotlight[data-layout=dark] .hero-art{width:min(74%,440px)}
-.spotlight[data-layout=dark] .hero-art:before{z-index:1}
+.stage.spotlight[data-layout=dark] .hero-art:before{z-index:1}
+.spotlight:not(.stage) .hero-art::before,
+.spotlight:not(.stage) .hero-art::after{content:none}
 .vision[data-layout=dark] .hero-art{--oak-scale:1.355;--oak-offset:5%}
 .spotlight[data-layout=dark] .hero-art img{
  height:146%;top:-23%;transform:translateX(-50%);
@@ -334,7 +336,6 @@ body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:n
 }
 .stage[data-oak=sage]::before{content:none}
 .stage[data-oak=sage] .hero-art{width:min(94%,525px)}
-.vision .hero-art,
 .stage[data-oak=sage] .hero-art{
  border-radius:50%;
  background:
@@ -447,8 +448,7 @@ footer .bar{min-height:184px}
 /* About uses the shared dark hero with light confined to the oak. */
 .vision .split p{font-size:clamp(1.125rem,1.5vw,1.45rem);line-height:1.5;letter-spacing:-.01em;color:white}
 .vision[data-layout=dark] .split p strong{display:inline;margin:0;color:inherit;font-weight:600}
-.vision .hero-art{box-shadow:0 0 80px 12px #15aaa629}
-.vision .hero-art::before{background:radial-gradient(ellipse at 53% 44%,#1fc2bb30,transparent 72%)}
+.vision .hero-art{background:radial-gradient(ellipse at 53% 44%,#1fc2bb30,transparent 68%)}
 .biography h2{margin-bottom:12px}
 .biography>strong{margin-bottom:28px}
 .email-help{position:fixed;z-index:20;bottom:20px;right:20px;width:min(375px,calc(100% - 40px));padding:20px;background:white;border:1px solid var(--mint);box-shadow:0 6px 28px #01292f26;font-size:1rem;color:var(--teal)}

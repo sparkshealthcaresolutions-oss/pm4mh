@@ -365,12 +365,14 @@ body:is([data-variant=dna],[data-preview=dark]) .stage .hero p::before{content:n
  position:absolute;border-radius:0;
  width:100%;height:100%;inset:0;transform:translateY(var(--oak-offset,2.5%)) scale(var(--oak-scale,1.386));object-fit:contain;
  z-index:0;filter:saturate(1.85) hue-rotate(-19deg) brightness(1.08);
- mask-image:linear-gradient(90deg,black 49%,transparent 53%);
+ mask-image:linear-gradient(90deg,black 49%,transparent 53%),var(--root-fade,linear-gradient(black,black));
+ mask-composite:intersect;
 }
 .vision.spotlight .hero-art img.oak-right,
 [data-preview=dark] .stage .hero-art img.oak-right{
  filter:hue-rotate(12deg) saturate(1.55) brightness(1.09);
- mask-image:linear-gradient(90deg,transparent 47%,black 51%);
+ mask-image:linear-gradient(90deg,transparent 47%,black 51%),var(--root-fade,linear-gradient(black,black));
+ mask-composite:intersect;
 }
 body[data-variant=tree-dark][data-nav=light] #mission{scroll-margin-top:44px}
 @media(max-width:850px){
@@ -440,7 +442,8 @@ footer .bar{min-height:184px}
  filter:saturate(1.85) brightness(1.28);
  mask-image:linear-gradient(transparent 64%,#000 74%),
  radial-gradient(ellipse 36% 33% at 50% 74%,#000 24%,transparent 100%),
- repeating-conic-gradient(at 50% 66%,#000 0deg 6deg,#0002 10deg 17deg,#000 22deg);
+ repeating-conic-gradient(at 50% 66%,#000 0deg 6deg,#0002 10deg 17deg,#000 22deg),
+ var(--root-fade,linear-gradient(black,black));
  mask-composite:intersect;
  opacity:.86;
 }
@@ -448,7 +451,13 @@ footer .bar{min-height:184px}
 /* About uses the shared dark hero with light confined to the oak. */
 .vision .split p{font-size:clamp(1.125rem,1.5vw,1.45rem);line-height:1.5;letter-spacing:-.01em;color:white}
 .vision[data-layout=dark] .split p strong{display:inline;margin:0;color:inherit;font-weight:600}
-.vision .hero-art{background:radial-gradient(ellipse at 53% 44%,#1fc2bb30,transparent 68%)}
+/* Let the teal show through the oak while retaining light in the finer branches. */
+.vision .hero-art{
+ --root-fade:linear-gradient(black 66%,#000e 74%,#0008 83%,transparent 94%);
+ background:radial-gradient(ellipse at 53% 44%,#1fc2bb30,transparent 68%);
+ opacity:.84;
+}
+.vision .hero-art img{mix-blend-mode:screen}
 .biography h2{margin-bottom:12px}
 .biography>strong{margin-bottom:28px}
 .email-help{position:fixed;z-index:20;bottom:20px;right:20px;width:min(375px,calc(100% - 40px));padding:20px;background:white;border:1px solid var(--mint);box-shadow:0 6px 28px #01292f26;font-size:1rem;color:var(--teal)}
